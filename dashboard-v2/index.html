@@ -1,0 +1,24 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en" data-theme="navy" data-style="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/v2/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edge Scanner</title>
+    <script>
+      // Apply persisted theme before first paint (avoids flash). V2 has its own
+      // key: V1 only knows graphite / warm / daylight.
+      try {
+        var t = localStorage.getItem('scanner-v2-theme');
+        if (/^(navy|graphite|midnight|carbon|contrast|daylight|paper)$/.test(t)) document.documentElement.setAttribute('data-theme', t);
+        var s = localStorage.getItem('scanner-v2-style');
+        if (/^(classic|tape|ledger)$/.test(s)) document.documentElement.setAttribute('data-style', s);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
